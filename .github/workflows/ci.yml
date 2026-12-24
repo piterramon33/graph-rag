@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Unit and pipeline tests (fake model, no API key)
+        run: pytest
+      - name: Retrieval regression gate on the committed graph (no API key, no model download)
+        if: hashFiles('data/index/graph.json') != ''
+        run: |
+          graphrag-qa stats
+          graphrag-qa eval --retrieval-only --no-dense --out /tmp/eval --check results/retrieval_eval.json
+      - name: Offline query smoke test
+        if: hashFiles('data/index/graph.json') != ''
+        run: |
+          graphrag-qa ask "Which treatments share a side effect?" --offline --no-dense
+          graphrag-qa ask "What connects Imogen Vale to Brightwater Therapeutics?" --offline --no-dense --dot /tmp/sub.dot
+          graphrag-qa ask "What are the main themes across this document collection?" --offline --no-dense
+
+  core-install:
+    # Claude, fastembed and Streamlit are optional extras: the offline query path must work without them.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install without extras
+        run: pip install -e .
+      - name: Offline smoke test
+        if: hashFiles('data/index/graph.json') != ''
+        run: |
+          python -c "import importlib.util as u; assert all(u.find_spec(m) is None for m in ('anthropic', 'fastembed', 'streamlit'))"
+          graphrag-qa ask "Who co-founded the company that develops the second-generation KRN-7 inhibitor?" --offline
