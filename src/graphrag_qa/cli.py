@@ -61,7 +61,7 @@ def cmd_eval(a: argparse.Namespace) -> int:
     from .index import Index
 
     index = Index.load(Path(a.index), use_dense=not a.no_dense)
-    golden = load_golden()
+    golden = load_golden(Path(a.golden)) if a.golden else load_golden()
     if a.only:
         golden = [q for q in golden if q["id"] in set(a.only.split(","))]
     out_dir = Path(a.out)
@@ -144,6 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--check", help="with --retrieval-only: fail on a drop below this reference JSON")
     s.add_argument("--max-usd", type=float, default=0.0)
     s.add_argument("--only", help="comma-separated question ids")
+    s.add_argument("--golden", help="question file (default: data/golden.json)")
     s.add_argument("--no-dense", action="store_true")
     s.add_argument("--out", default=str(RESULTS_DIR))
     s.set_defaults(fn=cmd_eval)

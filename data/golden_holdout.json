@@ -1,0 +1,146 @@
+[
+ {
+  "id": "HM1",
+  "category": "multi_hop",
+  "question": "Which company sponsors the trial led by Ines Marchetti, and which drug does that company already have on the market?",
+  "reference_answer": "Brightwater Therapeutics. Ines Marchetti is principal investigator of KESTREL-1, the Phase 2 trial of Tymbrel, which Brightwater sponsors. Brightwater's marketed drug is Velorin, authorised by the Westmere Regulatory Agency in November 2023.",
+  "facts": [["KESTREL-1", "Marchetti"], ["KESTREL-1", "Brightwater"], ["Velorin", "Brightwater"]],
+  "supporting_docs": ["trial-kestrel-1", "drug-velorin", "org-brightwater-therapeutics"]
+ },
+ {
+  "id": "HM2",
+  "category": "multi_hop",
+  "question": "Where is the company that makes the TLX-2 antibody headquartered?",
+  "reference_answer": "In Vasshavn. The TLX-2 antibody is Oszaline, produced by Norrland Biologics, which is headquartered in Vasshavn.",
+  "facts": [["Oszaline", "Norrland"], ["Norrland", "Vasshavn"]],
+  "supporting_docs": ["drug-oszaline", "org-norrland-biologics"]
+ },
+ {
+  "id": "HM3",
+  "category": "multi_hop",
+  "question": "Which condition is studied in the trial whose principal investigator is Lucas Ferrante, and what goes wrong in the body in that condition?",
+  "reference_answer": "Lucas Ferrante leads TIDE-2, a Phase 3 trial of Pravikor in Dunmore lipid disorder. In Dunmore lipid disorder, an inherited overactivity of the PCS-4 enzyme causes very high LDL cholesterol from childhood, often leading to heart attacks before 50 if untreated.",
+  "facts": [["TIDE-2", "Ferrante"], ["TIDE-2", "Dunmore"], ["Dunmore", "PCS-4"]],
+  "supporting_docs": ["trial-tide-2", "condition-dunmore-lipid-disorder"]
+ },
+ {
+  "id": "HM4",
+  "category": "multi_hop",
+  "question": "How much did Norrland pay for the company whose laboratory discovered Quintavir?",
+  "reference_answer": "410 million. Quintavir was discovered at Pellucid Labs' Harrowgate laboratory, and Norrland Biologics completed its acquisition of Pellucid Labs for 410 million in September 2023.",
+  "facts": [["Quintavir", "Pellucid"], ["Pellucid", "410 million"]],
+  "supporting_docs": ["drug-quintavir", "news-norrland-acquires-pellucid"]
+ },
+ {
+  "id": "HM5",
+  "category": "multi_hop",
+  "question": "What safety rule did the principal investigator of ARC-201 introduce at his institute?",
+  "reference_answer": "ARC-201's principal investigator was Anselm Okoro, chief investigator of Saltmarsh Clinical Institute. He introduced the institute's rule that any cardiac signal triggers an immediate independent review.",
+  "facts": [["ARC-201", "Okoro"], ["cardiac signal", "independent review"]],
+  "supporting_docs": ["trial-arc-201", "person-anselm-okoro"]
+ },
+ {
+  "id": "HM6",
+  "category": "multi_hop",
+  "question": "Brightwater's first KRN-7 product: which regulator authorised it, and when?",
+  "reference_answer": "Brightwater's first KRN-7 product is Velorin. It received marketing authorisation from the Westmere Regulatory Agency in November 2023.",
+  "facts": [["Velorin", "KRN-7"], ["Westmere", "November 2023"]],
+  "supporting_docs": ["drug-velorin", "org-brightwater-therapeutics"]
+ },
+ {
+  "id": "HR1",
+  "category": "relationship",
+  "question": "Which drugs call for liver tests or liver monitoring, and why?",
+  "reference_answer": "Velorin, Pravikor and Quintavir. Velorin causes hepatotoxicity, and the Westmere Regulatory Agency requires liver function tests before starting and monthly for six months, stopping above five times the upper limit of normal. Pravikor causes liver toxicity (raised transaminases), so liver function is checked before treatment. Quintavir causes hepatotoxicity, so liver tests are recommended in patients with existing liver disease.",
+  "facts": [["Velorin", "liver"], ["raised transaminases", "before treatment starts"], ["existing liver disease"]],
+  "supporting_docs": ["drug-velorin", "news-wra-velorin-liver-bulletin", "drug-pravikor", "drug-quintavir"]
+ },
+ {
+  "id": "HR2",
+  "category": "relationship",
+  "question": "Which drugs need ECG checks, and what is the reason in each case?",
+  "reference_answer": "Cardexa and Lumetrin, both because of QT prolongation. Cardexa needs an ECG before treatment and after dose changes. For Lumetrin, the Westmere Regulatory Agency requires a baseline ECG in all studies and exclusion of patients with a prolonged QT at screening, and HELIX-3 resumed with ECG monitoring at every visit; TLX-2 is expressed in heart conduction tissue.",
+  "facts": [["Cardexa", "ECG"], ["Lumetrin", "ECG"]],
+  "supporting_docs": ["drug-cardexa", "news-wra-lumetrin-ecg-label", "trial-helix-3"]
+ },
+ {
+  "id": "HR3",
+  "category": "relationship",
+  "question": "Who are the principal investigators of the trials in the collection, and which trial does each one lead?",
+  "reference_answer": "Anselm Okoro leads ARC-201 and HELIX-3, Ines Marchetti leads KESTREL-1, Rhea Lindqvist led OSPREY and Lucas Ferrante leads TIDE-2.",
+  "facts": [["ARC-201", "Okoro"], ["HELIX-3", "Okoro"], ["KESTREL-1", "Marchetti"], ["OSPREY", "Lindqvist"], ["TIDE-2", "Ferrante"]],
+  "supporting_docs": ["trial-arc-201", "trial-helix-3", "trial-kestrel-1", "trial-osprey", "trial-tide-2"]
+ },
+ {
+  "id": "HR4",
+  "category": "relationship",
+  "question": "Which companies are developing drugs for Kessler's arteritis, and how are those companies and drugs related to each other?",
+  "reference_answer": "Brightwater Therapeutics develops Tymbrel (a KRN-7 inhibitor) and Corvane Pharma develops Lumetrin (a TLX-2 antagonist). The two companies agreed in June 2024 to co-promote Tymbrel if approved, and analysts noted a possible conflict because Corvane is developing its own drug for the same disease.",
+  "facts": [["Tymbrel", "Kessler"], ["Lumetrin", "Kessler"], ["Corvane", "Brightwater"]],
+  "supporting_docs": ["drug-tymbrel", "drug-lumetrin", "news-brightwater-corvane-copromotion"]
+ },
+ {
+  "id": "HR5",
+  "category": "relationship",
+  "question": "How are Norrland Biologics' production sites linked to its medicines?",
+  "reference_answer": "Norrland runs two sites in Vasshavn. The small-molecule plant makes Ferasol and is its only production site, which is why the August 2024 contamination recall limited supply for four months. The biologics facility makes the antibody Oszaline in mammalian cell culture.",
+  "facts": [["Ferasol", "Vasshavn"], ["Oszaline", "biologics facility"]],
+  "supporting_docs": ["drug-ferasol", "drug-oszaline", "org-norrland-biologics", "news-ferasol-recall"]
+ },
+ {
+  "id": "HR6",
+  "category": "relationship",
+  "question": "Which drugs does Corvane Pharma have, and which therapeutic areas do they cover?",
+  "reference_answer": "Cardexa for Rellis arrhythmia (cardiology, marketed since 2015), Pravikor for Dunmore lipid disorder (metabolism, in late development) and Lumetrin for Kessler's arteritis (immunology, Corvane's first product outside cardiology and metabolism).",
+  "facts": [["Cardexa", "Corvane"], ["Pravikor", "Corvane"], ["Lumetrin", "Corvane"]],
+  "supporting_docs": ["drug-cardexa", "drug-pravikor", "drug-lumetrin", "org-corvane-pharma"]
+ },
+ {
+  "id": "HG1",
+  "category": "global",
+  "question": "How have the companies in the collection grown or changed direction over time?",
+  "reference_answer": "Brightwater was spun out of Calder Bay University in 2017, raised 180 million in 2022 and brought its first product (Velorin) to market in 2023. Corvane, built in cardiology and metabolism, began expanding into immunology in 2021 with its TLX-2 programme and signed a co-promotion deal with Brightwater. Norrland began as an antibody maker, added small-molecule medicines and moved into infectious disease by acquiring Pellucid Labs in 2023.",
+  "facts": [["Corvane", "immunology"], ["Norrland", "Pellucid"], ["Brightwater", "Calder Bay University"], ["antibodies", "small-molecule"]],
+  "supporting_docs": ["org-brightwater-therapeutics", "org-corvane-pharma", "org-norrland-biologics", "news-norrland-acquires-pellucid"]
+ },
+ {
+  "id": "HG2",
+  "category": "global",
+  "question": "Which diseases does the collection cover, and how well are they treated today?",
+  "reference_answer": "Halden syndrome (older treatments control fewer than half of patients; Velorin approved 2023, Oszaline for high disease activity), Kessler's arteritis (no approved targeted therapy, high-dose corticosteroids; Tymbrel and Lumetrin in trials), Dunmore lipid disorder (standard drugs lower LDL only 20-30%; Pravikor in development), Brenner anemia (Ferasol), Rellis arrhythmia (Cardexa) and Marlow fever (Quintavir).",
+  "facts": [["Halden"], ["no approved targeted therapy"], ["Dunmore"], ["Brenner"], ["Rellis"], ["Marlow fever"]],
+  "supporting_docs": ["condition-halden-syndrome", "condition-kesslers-arteritis", "condition-dunmore-lipid-disorder", "drug-ferasol", "drug-cardexa", "drug-quintavir"]
+ },
+ {
+  "id": "HG3",
+  "category": "global",
+  "question": "What manufacturing and supply risks come up in the collection?",
+  "reference_answer": "Ferasol is made only at Norrland's Vasshavn small-molecule plant; particulate contamination in August 2024 led to a recall of three batches and four months of limited supply, with patients prioritised by severity, and Norrland plans a second site by 2026. Oszaline, a large protein, depends on mammalian cell culture at Norrland's biologics facility.",
+  "facts": [["Ferasol", "recall"], ["2026"], ["Oszaline", "cell culture"]],
+  "supporting_docs": ["news-ferasol-recall", "drug-ferasol", "drug-oszaline"]
+ },
+ {
+  "id": "HG4",
+  "category": "global",
+  "question": "How do the protein targets in the collection explain the safety problems of the drugs that act on them?",
+  "reference_answer": "KRN-7 is present at low levels in liver cells, which may explain why KRN-7 inhibitors such as Velorin raise liver enzymes; Tymbrel was designed to be more selective and avoid this. TLX-2 is expressed in the heart's conduction system, so TLX-2 blockers need cardiac monitoring; Lumetrin causes QT prolongation.",
+  "facts": [["KRN-7", "liver"], ["TLX-2", "conduction"], ["Tymbrel", "liver"]],
+  "supporting_docs": ["target-krn7", "target-tlx2", "drug-tymbrel", "drug-lumetrin"]
+ },
+ {
+  "id": "HS1",
+  "category": "single_hop",
+  "question": "How many spin-out companies came from Calder Bay University research, and over which years?",
+  "reference_answer": "11 spin-out companies between 2012 and 2024.",
+  "facts": [["11 spin-out", "2012"]],
+  "supporting_docs": ["org-calder-bay-university"]
+ },
+ {
+  "id": "HS2",
+  "category": "single_hop",
+  "question": "How big is Saltmarsh Clinical Institute's clinical pharmacology unit, and how many partner hospitals does it work with?",
+  "reference_answer": "A 60-bed clinical pharmacology unit and a network of 40 partner hospitals.",
+  "facts": [["60-bed", "40 partner"]],
+  "supporting_docs": ["org-saltmarsh-clinical-institute"]
+ }
+]

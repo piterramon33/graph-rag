@@ -48,3 +48,22 @@ def test_committed_index_retrieval_eval_runs():
         old = json.loads(ref.read_text(encoding="utf-8"))["summary"]
         for system in old:
             assert res["summary"][system]["all"]["fact_recall"] + 0.02 >= old[system]["all"]["fact_recall"]
+
+
+HOLDOUT = load_golden(CORPUS_DIR.parent / "golden_holdout.json")
+LINES = [ln for text in CORPUS.values() for ln in text.splitlines()]
+
+
+def test_holdout_is_separate_and_well_formed():
+    assert {q["id"] for q in HOLDOUT}.isdisjoint({q["id"] for q in GOLDEN})
+    assert len({q["id"] for q in HOLDOUT}) == len(HOLDOUT)
+    assert {q["category"] for q in HOLDOUT} == set(CATEGORIES)
+
+
+@pytest.mark.parametrize("q", HOLDOUT, ids=lambda q: q["id"])
+def test_holdout_facts_sit_on_one_corpus_line(q):
+    # A fact is only countable if some line of the corpus holds all its terms.
+    for d in q["supporting_docs"]:
+        assert d in CORPUS, d
+    for fact in q["facts"]:
+        assert any(fact_found(fact, ln) for ln in LINES), fact
