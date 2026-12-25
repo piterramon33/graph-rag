@@ -17,7 +17,9 @@ REPORT_SYSTEM = """You write a report on one community of a knowledge graph: a g
 extracted from a document collection. Use only the entities and relationships given.
 - title: a short, specific name for what ties the community together.
 - summary: 3-5 sentences on the community's main entities, how they relate, and why the group matters.
-- findings: 3-6 key facts or insights. Each cites the chunk ids (from the relationship lines) that support it.
+- findings: 4-8 key facts. Each cites the chunk ids (from the relationship lines) that support it.
+  Keep concrete figures (amounts, dates, patient numbers, results), and name every drug, trial, organisation
+  and business event in the community: a reader of the report sees nothing else.
 - importance: 1-10, how central this community is to understanding the whole collection."""
 
 REPORT_SCHEMA = {

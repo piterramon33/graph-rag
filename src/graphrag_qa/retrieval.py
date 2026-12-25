@@ -29,7 +29,7 @@ TYPE_WORDS = {
     "PERSON": ["researcher", "researchers", "scientist", "scientists", "investigator", "investigators", "founder", "founders", "people"],
     "PROTEIN_TARGET": ["protein", "proteins", "target", "targets", "receptor", "receptors", "kinase", "kinases", "mechanism", "mechanisms"],
     "CONDITION": ["condition", "conditions", "disease", "diseases", "indication", "indications", "disorder", "disorders"],
-    "REGULATORY_ACTION": ["regulatory", "regulation", "regulations", "requirement", "requirements", "approval", "approvals", "label"],
+    "REGULATORY_ACTION": ["regulatory", "regulation", "regulations", "requirement", "requirements", "approval", "approvals", "label", "rule", "rules", "monitoring"],
     "EVENT": ["recall", "recalls", "manufacturing", "acquisition", "acquisitions", "partnership", "partnerships", "deal", "deals", "agreement", "agreements"],
 }
 
@@ -124,6 +124,11 @@ def link_entities(index: Index, question: str) -> tuple[list[str], set[str]]:
 
 
 # ---------------------------------------------------------------- local search
+
+GRAPH_NOTE = (
+    "Note: each relationship, path and shared-entity line below was extracted from the source passage it cites. "
+    "Treat it as a fact stated in that passage, and cite that passage."
+)
 
 
 def _between(g: nx.MultiDiGraph, x: str, y: str) -> list[dict]:
@@ -232,8 +237,9 @@ def local(index: Index, question: str, budget: int = SETTINGS.graph_context_char
         if n not in nodes_in:
             nodes_in.append(n)
 
-    sections: list[str] = []
-    used = 0
+    # Without this note the model treated relation lines as weaker than passages ("can only be inferred").
+    sections: list[str] = [GRAPH_NOTE]
+    used = len(GRAPH_NOTE) + 2
 
     def add(title: str, lines: list[str], cap: int) -> list[str]:
         nonlocal used
@@ -285,7 +291,27 @@ def local(index: Index, question: str, budget: int = SETTINGS.graph_context_char
 # ---------------------------------------------------------------- global search
 
 
-def global_search(index: Index, question: str, budget: int = SETTINGS.graph_context_chars) -> Retrieved:
+def _bridges(index: Index, limit: int = 8) -> list[str]:
+    """Entities whose relations reach three or more communities: the links a per-community report cannot see."""
+    g = index.graph
+    member_of = {m: c.id for c in index.communities for m in c.members}
+    rows = []
+    for n in g.nodes:
+        reach: dict[int, list[str]] = defaultdict(list)
+        for s, t, d in list(g.out_edges(n, data=True)) + list(g.in_edges(n, data=True)):
+            other = t if s == n else s
+            if other in member_of:
+                reach[member_of[other]].append(f"{d['relation']} {g.nodes[other]['name']} [{d['chunk_id']}]")
+        if len(reach) >= 3:
+            rows.append((-len(reach), g.nodes[n]["name"], n, reach))
+    lines = []
+    for _, name, n, reach in sorted(rows)[:limit]:
+        parts = "; ".join(f"C{cid}: " + ", ".join(sorted(set(v))[:3]) for cid, v in sorted(reach.items()))
+        lines.append(f"- {name} [{g.nodes[n].get('type')}] links {len(reach)} communities. {parts}")
+    return lines
+
+
+def global_search(index: Index, question: str, budget: int = SETTINGS.global_context_chars) -> Retrieved:
     start = time.perf_counter()
     cs = index.communities
     docs = [tokenize(f"{c.title} {c.summary} {' '.join(f['text'] for f in c.findings)}") for c in cs]
@@ -304,6 +330,9 @@ def global_search(index: Index, question: str, budget: int = SETTINGS.graph_cont
         used += len(block) + 2
         chosen.append(c)
     ctx = "Community reports:\n\n" + "\n\n".join(blocks)
+    bridges = _bridges(index)
+    if bridges:
+        ctx += "\n\nEntities that link several communities:\n" + "\n".join(bridges)
     chunk_ids = sorted({x for c in chosen for f in c.findings for x in f["chunk_ids"]})
     nodes = [m for c in chosen for m in c.members]
     return Retrieved(

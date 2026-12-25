@@ -1,0 +1,43 @@
+{
+ "documents": 33,
+ "chunks": 38,
+ "entity_mentions": 192,
+ "entities": 98,
+ "relations": 178,
+ "merges": 7,
+ "extraction_errors": [],
+ "communities_found": 7,
+ "communities_summarised": 7,
+ "model": "claude-opus-5-5",
+ "spend": {
+  "extraction": {
+   "calls": 33,
+   "cached_calls": 1,
+   "input_tokens": 56015,
+   "output_tokens": 34504,
+   "cost_usd": 0.9141
+  },
+  "dedup": {
+   "calls": 1,
+   "cached_calls": 0,
+   "input_tokens": 6389,
+   "output_tokens": 365,
+   "cost_usd": 0.0329
+  },
+  "community_summaries": {
+   "calls": 7,
+   "cached_calls": 0,
+   "input_tokens": 25882,
+   "output_tokens": 6135,
+   "cost_usd": 0.2262
+  },
+  "total": {
+   "calls": 41,
+   "cached_calls": 1,
+   "input_tokens": 88286,
+   "output_tokens": 41004,
+   "cost_usd": 1.1732
+  }
+ },
+ "wall_clock_s": 376.5
+}

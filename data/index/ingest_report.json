@@ -12,14 +12,14 @@
  "spend": {
   "extraction": {
    "calls": 33,
-   "cached_calls": 1,
+   "cached_calls": 33,
    "input_tokens": 56015,
    "output_tokens": 34504,
    "cost_usd": 0.9141
   },
   "dedup": {
    "calls": 1,
-   "cached_calls": 0,
+   "cached_calls": 1,
    "input_tokens": 6389,
    "output_tokens": 365,
    "cost_usd": 0.0329
@@ -27,17 +27,17 @@
   "community_summaries": {
    "calls": 7,
    "cached_calls": 0,
-   "input_tokens": 25882,
-   "output_tokens": 6135,
-   "cost_usd": 0.2262
+   "input_tokens": 26281,
+   "output_tokens": 7460,
+   "cost_usd": 0.2543
   },
   "total": {
    "calls": 41,
-   "cached_calls": 1,
-   "input_tokens": 88286,
-   "output_tokens": 41004,
-   "cost_usd": 1.1732
+   "cached_calls": 34,
+   "input_tokens": 88685,
+   "output_tokens": 42329,
+   "cost_usd": 1.2013
   }
  },
- "wall_clock_s": 376.5
+ "wall_clock_s": 67.2
 }
