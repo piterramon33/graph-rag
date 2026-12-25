@@ -44,13 +44,18 @@ Correctness is the mean judge score divided by 2. The judge scores each answer 0
 
 ### What went wrong in the graph answers
 
-I read every graph answer that scored below 2:
+I read all 10 graph answers that scored below 2 in run 2. In 6 of them, every required fact was in the context. That is why fact recall of 0.94 did not turn into correctness of 0.94.
 
-- **The model hedged when the facts were present.** In R4 and R5 the context contained the trial sponsors, but they appeared only as graph relations. The answer said the sponsors "can only be inferred". In R3 it said two drugs were "linked to" KRN-7 instead of saying both inhibit it.
-
-  Fact recall counts those facts as retrieved; the judge does not. This gap is the main reason high fact recall did not become correct answers.
-- **Entity linking missed (M7).** After I tightened the linker, the question about ARC-201 no longer linked to the regulator bulletin. The answer said the context didn't name the regulator. Both baselines answered it.
-- **The community summaries leave out numbers and minor items.** G5 lost Brightwater's 180 million financing; G6 lost one of six trials (MARLOW-QV). Global mode has only those summaries to read, so it cannot recover them.
+- **Global questions (5 of the 10: G2–G6).** Every system scored 0.58 on these, so global mode only tied the baselines.
+  - In G3 and G5 the community summaries left out a detail: Saltmarsh as the shared trial site, and Brightwater's 180 million financing. Global mode reads only the summaries, so it could not recover them.
+  - In G2, G4 and G6 the facts were in the context, but the answer still left points out; G6 counted five trials instead of six.
+- **The facts were there, but the answer was wrong or hedged (3: R3, R5, R8).**
+  - **R3:** counted "Pravikor and the PCS-4 inhibitor class" as a pair of drugs sharing a target.
+  - **R5:** did not connect the two companies through the trial site they share.
+  - **R8:** said the context did not give a reason for the Ferasol recall. The contamination was in the context.
+- **Retrieval missed (2: M7, R4).**
+  - **M7:** after I tightened the entity linker, the question about ARC-201 no longer reached the regulator bulletin. The answer said the context didn't name the regulator. Both baselines answered it.
+  - **R4:** the context did not have OSPREY's sponsor (fact recall 0.83). The answer said so instead of guessing.
 
 The graph's clear wins were questions whose facts are spread across many documents:
 
@@ -90,10 +95,10 @@ Ingestion of 33 documents (2,544 words, 38 chunks):
 | Community summaries (7 calls) | $0.226 |
 | **Ingestion total, one-off** | **$1.17** (estimated beforehand: $2.3) |
 | Evaluation run 1: 78 answers, 78 judgements | $2.90 |
-| Evaluation run 2: 15 graph answers redone after a context change, 63 calls served from cache | $0.65 |
+| Evaluation run 2: 15 graph answers and their judgements redone after a context change; the other 63 answers and 63 judgements came from the cache | $0.65 |
 | **Total spent** | **$4.72** (approved cap: $12) |
 
-**Break-even.** The graph costs about $0.006 more per query than the 16-chunk baseline, so the $1.17 of ingestion is worth about 200 such queries. On this corpus it bought no better answers.
+**No break-even here.** Ingestion is a one-off $1.17, about the price of 35 graph answers. After that, every graph answer costs about $0.006 more than a 16-chunk baseline answer and was not better on this corpus, so the cost is never recovered.
 
 The first evaluation scored the graph 0.79 overall, the same as run 2. Between the runs, the shared-entity lines in the context gained relation labels; this did not change the total.
 
@@ -109,9 +114,13 @@ The first evaluation scored the graph 0.79 overall, the same as run 2. Between t
 
   The baseline got no tuning beyond its chunk count. The graph numbers are in-sample.
 - **Claude judged Claude.** The judge is the same model as the answerer. Nobody checked its scores against a human. I read the graph answers that scored below 2 and agree with those judgements; I did not audit the rest.
-- **The sample is small.** With 26 questions and one run each, one question moves a category by 0.06–0.13 and the total by about 0.04. The gap of 0.06 between the graph and the 16-chunk baseline is one or two answers' worth, not a measured difference.
+- **The sample is small.** With 26 questions and one run each:
+  - one question moves an 8-question category by up to 0.13, the 6 global questions by up to 0.17, and the 4 single-hop questions by up to 0.25;
+  - it moves the total by up to 0.04.
+
+  The 0.06 gap between the graph and the 16-chunk baseline is three judge points (44 against 41 out of 52). That is not a measured difference.
 - **Extraction recall was not audited** against a hand-labelled graph. "0 errors" means every call returned valid JSON, not that every relation was found.
-- **Fact recall is a string test:** all terms of a fact must appear in one line of the context. It says nothing about whether the model will use them, as R4 and R5 show.
+- **Fact recall is a string test:** all terms of a fact must appear in one line of the context. It says nothing about whether the model will use them, as R5, R8 and G6 show.
 - **Global mode is a single prompt** over the top community summaries from one level of Louvain communities (7 communities). It does not do a map-reduce over many summaries, so results for larger corpora are unknown.
 - **Latency was measured once, on a heavily loaded Windows machine,** and includes network time.
 - **CI runs no model.** It checks offline tests and BM25-only retrieval recall against `results/retrieval_eval.json`. The paid numbers are from the two runs above and are not re-checked.
@@ -158,7 +167,9 @@ graphrag-qa eval --max-usd 6
 
 **Spending cap.** Each paid run takes a hard cap. Before every call, the budget assumes the call uses all of its `max_tokens` and refuses it if that worst case would cross the cap.
 
-**Cache.** Calls are cached on disk by a hash of their content, and the cache is checked before the budget. Re-running with an unchanged index and unchanged prompts is answered from `data/cache/llm/` and bills nothing.
+**Cache.** Calls are cached on disk by a hash of their full request, and the cache is checked before the budget. A re-run that builds exactly the same contexts is answered from `data/cache/llm/` and bills nothing.
+
+The baseline contexts in `results/` used the MiniLM ONNX model. It is read from `~/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx`, or from `GRAPHRAG_EMBED_PATH`. Without it, the baseline falls back to BM25 only, its contexts change, and its calls miss the cache and are billed. The graph contexts do not depend on it.
 
 **Model.** Set `GRAPHRAG_MODEL` to use another model.
 
