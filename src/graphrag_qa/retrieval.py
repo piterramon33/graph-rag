@@ -29,12 +29,14 @@ TYPE_WORDS = {
     "PERSON": ["researcher", "researchers", "scientist", "scientists", "investigator", "investigators", "founder", "founders", "people"],
     "PROTEIN_TARGET": ["protein", "proteins", "target", "targets", "receptor", "receptors", "kinase", "kinases", "mechanism", "mechanisms"],
     "CONDITION": ["condition", "conditions", "disease", "diseases", "indication", "indications", "disorder", "disorders"],
+    "REGULATORY_ACTION": ["regulatory", "regulation", "regulations", "requirement", "requirements", "approval", "approvals", "label"],
+    "EVENT": ["recall", "recalls", "manufacturing", "acquisition", "acquisitions", "partnership", "partnerships", "deal", "deals", "agreement", "agreements"],
 }
 
 GENERIC_NAME_TOKENS = frozenset(
     """university hospital clinical institute pharma therapeutics biologics labs lab agency regulatory syndrome
     receptor kinase trial study disorder disease anemia arteritis fever virus plant report bulletin research
-    centre center department unit company group""".split()
+    centre center department unit company group phase dr""".split()
 )
 
 GLOBAL_PATTERNS = re.compile(
@@ -88,25 +90,26 @@ def link_entities(index: Index, question: str) -> tuple[list[str], set[str]]:
     """Named entities mentioned in the question, and entity types the question asks about."""
     g = index.graph
     qn = normalize_name(question)
-    qtokens = set(qn.split())
     matched: dict[str, str] = {}
-    for nid in g.nodes:
-        for form in _name_forms(g, nid):
+    forms = {nid: _name_forms(g, nid) for nid in g.nodes}
+    for nid, fs in forms.items():
+        for form in fs:
             if len(form) >= 3 and contains_phrase(qn, form):
                 if len(form) > len(matched.get(nid, "")):
                     matched[nid] = form
-    # Distinctive single tokens: a surname ("Okoro") or a brand stem ("Brightwater").
-    token_nodes: dict[str, set[str]] = defaultdict(set)
-    for nid in g.nodes:
-        for form in _name_forms(g, nid):
-            for tok in form.split():
-                if len(tok) >= 4 and tok not in GENERIC_NAME_TOKENS and not tok.isdigit():
-                    token_nodes[tok].add(nid)
-    for tok in qtokens:
-        nids = token_nodes.get(tok, set())
+    # Name-like words: capitalised mid-sentence ("Okoro", "Brightwater") or containing a digit ("KRN-7").
+    # Only these are matched against parts of entity names, so "drugs" or "trials" never link a node.
+    words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'\u2019-]*", question)
+    for i, w in enumerate(words):
+        if not ((i > 0 and w[0].isupper()) or any(ch.isdigit() for ch in w)):
+            continue
+        key = normalize_name(w)
+        if len(key) < 3 or key in GENERIC_NAME_TOKENS or key.isdigit():
+            continue
+        nids = {nid for nid, fs in forms.items() if any(contains_phrase(f, key) for f in fs)}
         if 0 < len(nids) <= 2:
             for nid in nids:
-                matched.setdefault(nid, tok)
+                matched.setdefault(nid, key)
     # Drop a match whose phrase sits inside a longer matched phrase ("calder bay university" in "... hospital").
     named = [
         nid
@@ -186,7 +189,11 @@ def local(index: Index, question: str, budget: int = SETTINGS.graph_context_char
         shared.sort(key=lambda x: (g.nodes[x[0]].get("type") not in pref, -len(x[1]), g.nodes[x[0]]["name"]))
         for n, ss in shared[:20]:
             ev = [ds[0]["chunk_id"] for s in sorted(ss) if (ds := _between(g, n, s))]
-            names = ", ".join(sorted(g.nodes[s]["name"] for s in ss))
+            # Keep the relation label: "connected to" alone made the model hedge ("linked to KRN-7").
+            names = ", ".join(
+                f"{g.nodes[s]['name']} ({'/'.join(sorted({d['relation'] for d in _between(g, n, s)}))})"
+                for s in sorted(ss, key=lambda x: g.nodes[x]["name"])
+            )
             shared_lines.append(
                 f"{g.nodes[n]['name']} [{g.nodes[n].get('type')}] is connected to: {names} [{', '.join(sorted(set(ev)))}]"
             )
@@ -242,13 +249,17 @@ def local(index: Index, question: str, budget: int = SETTINGS.graph_context_char
             used += size
         return kept
 
+    def aka(n: str) -> str:
+        al = sorted(g.nodes[n].get("aliases", []))
+        return f" (also: {', '.join(al)})" if al else ""
+
     ent_lines = [
-        f"- {g.nodes[n]['name']} [{g.nodes[n].get('type')}]: {(g.nodes[n].get('descriptions') or [''])[0][:220]}"
+        f"- {g.nodes[n]['name']}{aka(n)} [{g.nodes[n].get('type')}]: {(g.nodes[n].get('descriptions') or [''])[0][:220]}"
         for n in nodes_in[:25]
     ]
     add("Entities:", ent_lines, 2600)
     add("Paths between the entities in the question:", [f"- {p}" for p in path_lines[: SETTINGS.max_paths]], 1800)
-    add("Entities shared by several of the entities asked about:", [f"- {x}" for x in shared_lines], 1800)
+    add("Entities shared by several of the entities asked about:", [f"- {x}" for x in shared_lines], 2400)
     kept_rel = add("Relationships:", [f"- {_edge_line(g, s, t, d)}" for _, s, t, d in chosen], 4000)
     kept_pass = add(
         "Source passages:",

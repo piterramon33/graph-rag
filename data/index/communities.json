@@ -1,0 +1,508 @@
+[
+ {
+  "id": 0,
+  "members": [
+   "arthritis",
+   "ashby prize",
+   "autoimmune disease",
+   "brightwater therapeutics",
+   "calder bay",
+   "calder bay university",
+   "calder bay university department of immunology",
+   "calder bay university hospital clinical trials unit",
+   "calder bay university research ethics board",
+   "chronic inflammatory diseases",
+   "elena marsh",
+   "elevated liver enzymes",
+   "imogen vale",
+   "ines marchetti",
+   "inflammatory disease",
+   "insomnia",
+   "kessler arteritis",
+   "kestrel 1",
+   "krn 7 kinase",
+   "krn 7 patents",
+   "tomas reyes lind",
+   "tymbrel"
+  ],
+  "title": "Brightwater Therapeutics, KRN-7 kinase and Tymbrel for Kessler's arteritis",
+  "summary": "This community centers on Brightwater Therapeutics, a 2017 Calder Bay University spin-out co-founded by Elena Marsh and Tomas Reyes-Lind, which licensed the university's KRN-7 patents. KRN-7 kinase was discovered in Imogen Vale's lab, where Reyes-Lind trained as a postdoc. Brightwater's second-generation KRN-7 inhibitor Tymbrel is being tested in the Phase 2 KESTREL-1 trial in Kessler's arteritis, run by the university hospital's clinical trials unit. The group traces the full path from academic discovery to clinical development and commercialization.",
+  "findings": [
+   {
+    "text": "Imogen Vale's lab discovered KRN-7 in 2016 while screening genes overexpressed in inflamed synovial tissue; Tomas Reyes-Lind worked on the kinase as her postdoc (2013-2016).",
+    "chunk_ids": [
+     "person-imogen-vale#1",
+     "target-krn7#1",
+     "person-tomas-reyes-lind#1"
+    ]
+   },
+   {
+    "text": "Brightwater Therapeutics was spun out of Calder Bay University in 2017 by Elena Marsh (CEO) and Reyes-Lind (CSO), licensing the university's KRN-7 patents and focusing on kinase inhibitors for autoimmune and inflammatory disease.",
+    "chunk_ids": [
+     "org-brightwater-therapeutics#1",
+     "target-krn7#1"
+    ]
+   },
+   {
+    "text": "KRN-7 is an attractive target because knockout mice resist induced arthritis, but its low-level presence in liver cells may explain liver enzyme elevations seen with some inhibitors, such as Velorin (9% elevated, 3% discontinued in ARC-201).",
+    "chunk_ids": [
+     "target-krn7#1",
+     "trial-arc-201#1"
+    ]
+   },
+   {
+    "text": "Tymbrel, a second-generation KRN-7 inhibitor, is tested in KESTREL-1: a Phase 2 trial of 140 Kessler's arteritis patients comparing two doses to placebo over 52 weeks, sponsored by Brightwater, run by Calder Bay University Hospital's trials unit, with Ines Marchetti as PI.",
+    "chunk_ids": [
+     "drug-tymbrel#1",
+     "trial-kestrel-1#1",
+     "org-calder-bay-university#1"
+    ]
+   },
+   {
+    "text": "Tymbrel's most frequently reported adverse effects include insomnia and mostly mild, reversible peripheral neuropathy.",
+    "chunk_ids": [
+     "drug-tymbrel#1"
+    ]
+   },
+   {
+    "text": "In June 2024 Brightwater agreed to co-promote Tymbrel with Corvane Pharma if approved, keeping development responsibility; Tymbrel would compete with options like corticosteroids and Lumetrin.",
+    "chunk_ids": [
+     "news-brightwater-corvane-copromotion#1",
+     "trial-helix-3#2",
+     "condition-kesslers-arteritis#1"
+    ]
+   }
+  ],
+  "importance": 9,
+  "chunk_ids": [
+   "condition-kesslers-arteritis#1",
+   "drug-lumetrin#1",
+   "drug-tymbrel#1",
+   "drug-velorin#1",
+   "news-brightwater-corvane-copromotion#1",
+   "org-brightwater-therapeutics#1",
+   "org-calder-bay-university#1",
+   "person-imogen-vale#1",
+   "person-tomas-reyes-lind#1",
+   "target-krn7#1",
+   "trial-arc-201#1",
+   "trial-helix-3#2",
+   "trial-kestrel-1#1"
+  ]
+ },
+ {
+  "id": 1,
+  "members": [
+   "brenner anemia",
+   "constipation",
+   "ferasol",
+   "ferasol batch recall",
+   "frx 1 iron transporter",
+   "infectious disease",
+   "inflammation",
+   "infusion reactions",
+   "mirela kostova",
+   "norrland antiviral research group",
+   "norrland biologics",
+   "norrland biologics biologics facility",
+   "norrland biologics small molecule plant",
+   "osprey",
+   "oszaline",
+   "peripheral neuropathy",
+   "rare blood disorders",
+   "rhea lindqvist",
+   "tlx 2 receptor",
+   "vasshavn"
+  ],
+  "title": "Norrland Biologics: Ferasol, Oszaline and Vasshavn Manufacturing",
+  "summary": "This community centres on Norrland Biologics, a Vasshavn-headquartered company that markets two key drugs: Ferasol, an oral FRX-1 iron transporter modulator for Brenner anemia, and Oszaline, a humanised anti-TLX-2 antibody for Halden syndrome. Each drug is made at a dedicated Vasshavn site, a small-molecule plant for Ferasol and a biologics facility for Oszaline. The single-site dependency for Ferasol mattered in August 2024, when contamination led to a batch recall and a supply shortage. Head of research Mirela Kostova links the company's TLX-2 science to its newer antiviral research.",
+  "findings": [
+   {
+    "text": "Ferasol modulates the FRX-1 iron transporter and raises haemoglobin within eight weeks in most Brenner anemia patients. Its listed side effects are constipation and photosensitivity.",
+    "chunk_ids": [
+     "drug-ferasol#1"
+    ]
+   },
+   {
+    "text": "Ferasol is made only at Norrland's small-molecule plant in Vasshavn. Particulate contamination found there led to the recall of three batches in August 2024. No patient harm was reported, but during the four-month shortage Brenner anemia patients were prioritised by severity.",
+    "chunk_ids": [
+     "news-ferasol-recall#1",
+     "drug-ferasol#1"
+    ]
+   },
+   {
+    "text": "Oszaline blocks TLX-2 signalling and met its primary endpoint in the 540-patient Phase 3 OSPREY trial. In that trial, 52% of patients reached low disease activity at 24 weeks versus 19% on placebo.",
+    "chunk_ids": [
+     "drug-oszaline#1",
+     "trial-osprey#1"
+    ]
+   },
+   {
+    "text": "Oszaline's side effects include infusion reactions (11% in OSPREY, mostly mild, managed by slowing the infusion) and peripheral neuropathy (about 4% of patients after six months).",
+    "chunk_ids": [
+     "drug-oszaline#2",
+     "trial-osprey#1"
+    ]
+   },
+   {
+    "text": "Mirela Kostova, Norrland's head of research since joining in 2014, led the 2018 characterisation of the TLX-2 receptor. Since 2023 she has overseen the new antiviral research group.",
+    "chunk_ids": [
+     "person-mirela-kostova#1",
+     "target-tlx2#1"
+    ]
+   },
+   {
+    "text": "Norrland's research covers inflammation, rare blood disorders and, more recently, infectious disease. The infectious-disease expansion was supported by acquiring Pellucid Labs, whose Harrowgate laboratory is to become the antiviral research centre.",
+    "chunk_ids": [
+     "org-norrland-biologics#1",
+     "news-norrland-acquires-pellucid#1"
+    ]
+   }
+  ],
+  "importance": 9,
+  "chunk_ids": [
+   "drug-ferasol#1",
+   "drug-lumetrin#1",
+   "drug-oszaline#1",
+   "drug-oszaline#2",
+   "drug-tymbrel#1",
+   "news-ferasol-recall#1",
+   "news-norrland-acquires-pellucid#1",
+   "org-norrland-biologics#1",
+   "person-hana-sorensen#1",
+   "person-mirela-kostova#1",
+   "target-tlx2#1",
+   "trial-osprey#1"
+  ]
+ },
+ {
+  "id": 2,
+  "members": [
+   "cardexa",
+   "corvane pharma",
+   "dizziness",
+   "dunmore lipid disorder",
+   "halbrook",
+   "heart attack",
+   "lucas ferrante",
+   "meridian university hospital",
+   "muscle pain",
+   "nav 3 sodium channel",
+   "pcs 4 enzyme",
+   "pcs 4 inhibitors",
+   "pravikor",
+   "rellis arrhythmia",
+   "standard cholesterol lowering drugs",
+   "tide 2",
+   "tlx 2 programme"
+  ],
+  "title": "Corvane Pharma's Cardiometabolic Portfolio: Cardexa, Pravikor and TIDE-2",
+  "summary": "This community centres on Corvane Pharma, a Halbrook-headquartered company, and its cardiology and metabolism products. Cardexa, a NAV-3 sodium channel blocker marketed since 2015, treats Rellis arrhythmia, while Pravikor, a late-stage PCS-4 enzyme inhibitor, targets Dunmore lipid disorder, an inherited cause of very high LDL cholesterol and early heart attacks. Pravikor is being evaluated in the Phase 3 TIDE-2 trial at Meridian University Hospital under Lucas Ferrante. The group links disease mechanism, drug targets, safety profiles and clinical development for the company's core franchise.",
+  "findings": [
+   {
+    "text": "Dunmore lipid disorder is caused by PCS-4 enzyme overactivity and often leads to heart attacks before age 50 if untreated; standard cholesterol-lowering drugs reduce LDL by only 20-30% in these patients, motivating specific PCS-4 inhibitors.",
+    "chunk_ids": [
+     "condition-dunmore-lipid-disorder#1"
+    ]
+   },
+   {
+    "text": "Pravikor, a once-daily PCS-4 inhibitor developed by Corvane Pharma, lowered LDL cholesterol by 45-55% on top of standard therapy, with muscle pain and hepatotoxicity as side effects requiring liver monitoring.",
+    "chunk_ids": [
+     "drug-pravikor#1",
+     "org-corvane-pharma#1"
+    ]
+   },
+   {
+    "text": "TIDE-2 is a Corvane-sponsored Phase 3 trial of Pravikor in 420 adults and adolescents with Dunmore lipid disorder, run at Meridian University Hospital with Lucas Ferrante as principal investigator.",
+    "chunk_ids": [
+     "trial-tide-2#1"
+    ]
+   },
+   {
+    "text": "Cardexa, marketed by Corvane since 2015, blocks the NAV-3 sodium channel and roughly halves Rellis arrhythmia recurrence versus placebo, but can cause dizziness and QT prolongation requiring ECG checks.",
+    "chunk_ids": [
+     "drug-cardexa#1",
+     "org-corvane-pharma#1"
+    ]
+   },
+   {
+    "text": "Corvane Pharma, headquartered in Halbrook, is diversifying beyond cardiometabolism via its TLX-2 immunology programme (begun 2021), Lumetrin, and a Tymbrel co-promotion deal with Brightwater Therapeutics.",
+    "chunk_ids": [
+     "org-corvane-pharma#1",
+     "drug-lumetrin#1",
+     "news-brightwater-corvane-copromotion#1"
+    ]
+   }
+  ],
+  "importance": 8,
+  "chunk_ids": [
+   "condition-dunmore-lipid-disorder#1",
+   "drug-cardexa#1",
+   "drug-lumetrin#1",
+   "drug-pravikor#1",
+   "news-brightwater-corvane-copromotion#1",
+   "org-corvane-pharma#1",
+   "trial-helix-3#1",
+   "trial-tide-2#1"
+  ]
+ },
+ {
+  "id": 3,
+  "members": [
+   "broad immunosuppressants",
+   "corticosteroids",
+   "halden syndrome",
+   "hepatotoxicity",
+   "inflammatory lipid mediators",
+   "joint swelling",
+   "photosensitivity",
+   "scaly skin plaques",
+   "strong cyp3a inhibitors",
+   "t cell signalling",
+   "velorin",
+   "velorin liver monitoring requirement",
+   "velorin marketing authorisation",
+   "westmere regulatory agency"
+  ],
+  "title": "Velorin and Halden Syndrome: Treatment, Liver Safety, and Regulation",
+  "summary": "This community centres on Halden syndrome, a chronic autoimmune disease causing joint swelling and scaly skin plaques, and on Velorin, a KRN-7 kinase inhibitor indicated for corticosteroid-unresponsive moderate to severe disease. Older therapies (corticosteroids, broad immunosuppressants) controlled symptoms in fewer than half of patients, while 2010s research implicated T-cell signalling and inflammatory lipid mediators. The Westmere Regulatory Agency authorised Velorin in November 2023 and later imposed liver monitoring after hepatotoxicity reports. The group links disease biology, efficacy evidence, adverse effects, and regulatory oversight.",
+  "findings": [
+   {
+    "text": "Halden syndrome causes painful joint swelling and scaly skin plaques; corticosteroids and broad immunosuppressants were used for decades but controlled symptoms in fewer than half of patients.",
+    "chunk_ids": [
+     "condition-halden-syndrome#1"
+    ]
+   },
+   {
+    "text": "Research in the 2010s showed overactive T-cell signalling and inflammatory lipid mediators drive Halden syndrome.",
+    "chunk_ids": [
+     "condition-halden-syndrome#1"
+    ]
+   },
+   {
+    "text": "In the ARC-201 Phase 3 trial (612 adults), 58% of Velorin patients achieved a 50% reduction in joint and skin scores at 24 weeks versus 21% on placebo.",
+    "chunk_ids": [
+     "trial-arc-201#1"
+    ]
+   },
+   {
+    "text": "Velorin commonly causes hepatotoxicity and photosensitivity; liver enzyme elevations above 3x ULN occurred in 9% of ARC-201 patients (3% discontinued). It must not be combined with strong CYP3A inhibitors.",
+    "chunk_ids": [
+     "drug-velorin#2",
+     "trial-arc-201#1"
+    ]
+   },
+   {
+    "text": "The Westmere Regulatory Agency granted Velorin marketing authorisation in November 2023, then in February 2024 required liver tests before starting and monthly for six months, stopping treatment if enzymes exceed 5x ULN, while concluding benefits still outweigh risks.",
+    "chunk_ids": [
+     "drug-velorin#1",
+     "news-wra-velorin-liver-bulletin#1"
+    ]
+   },
+   {
+    "text": "Oszaline is an alternative IV therapy for high-activity Halden syndrome, bringing 52% of OSPREY patients to low disease activity versus 19% on placebo.",
+    "chunk_ids": [
+     "drug-oszaline#1",
+     "trial-osprey#1"
+    ]
+   }
+  ],
+  "importance": 9,
+  "chunk_ids": [
+   "condition-halden-syndrome#1",
+   "drug-ferasol#1",
+   "drug-oszaline#1",
+   "drug-pravikor#1",
+   "drug-quintavir#2",
+   "drug-velorin#1",
+   "drug-velorin#2",
+   "news-wra-lumetrin-ecg-label#1",
+   "news-wra-velorin-liver-bulletin#1",
+   "trial-arc-201#1",
+   "trial-osprey#1"
+  ]
+ },
+ {
+  "id": 4,
+  "members": [
+   "anselm okoro",
+   "arc 201",
+   "cardiac findings",
+   "dry mouth",
+   "helix 3 enrolment pause",
+   "lumetrin",
+   "lumetrin ecg and qt screening requirement",
+   "lumetrin phase 2 study",
+   "port ellery",
+   "qt interval prolongation",
+   "saltmarsh clinical institute"
+  ],
+  "title": "Lumetrin QT Safety, HELIX-3 and Saltmarsh Clinical Institute",
+  "summary": "This community centres on Lumetrin, Corvane Pharma's TLX-2 receptor antagonist for Kessler's arteritis, and the cardiac safety signal (QT interval prolongation) that shaped its development. Lumetrin's Phase 2 HELIX-3 study was run by Saltmarsh Clinical Institute in Port Ellery under principal investigator Anselm Okoro. The study was paused in March 2022 because of QT prolongation. In May 2024 the Westmere Regulatory Agency required ECG and QT screening in all Lumetrin studies. Saltmarsh and Okoro also link the group to other trials, including ARC-201 (Velorin) and OSPREY.",
+  "findings": [
+   {
+    "text": "QT prolongation is a main adverse effect of Lumetrin. It is linked to TLX-2 expression in cardiac conduction tissue, and dry mouth is the other main adverse effect.",
+    "chunk_ids": [
+     "drug-lumetrin#1"
+    ]
+   },
+   {
+    "text": "HELIX-3 enrolment was paused for three months from March 2022 after QT prolongation appeared in four patients on the highest dose. After the pause, the highest dose arm was dropped and ECG monitoring was added at every visit.",
+    "chunk_ids": [
+     "trial-helix-3#2"
+    ]
+   },
+   {
+    "text": "In May 2024 the Westmere Regulatory Agency required all Lumetrin studies to include a baseline ECG and to exclude patients with a prolonged QT interval at screening. The agency cited cardiac findings from an earlier Phase 2 study.",
+    "chunk_ids": [
+     "news-wra-lumetrin-ecg-label#1"
+    ]
+   },
+   {
+    "text": "HELIX-3 is a 180-patient Phase 2 study sponsored by Corvane Pharma and run by Saltmarsh Clinical Institute, with Anselm Okoro as principal investigator. In the 2024 interim results, 46% of patients on Lumetrin tapered corticosteroids versus 18% on placebo.",
+    "chunk_ids": [
+     "trial-helix-3#1",
+     "trial-helix-3#2"
+    ]
+   },
+   {
+    "text": "Anselm Okoro trained in Port Ellery, has worked at Saltmarsh since 2011 and is its chief investigator. He also led ARC-201, a Phase 3 trial of Velorin in 612 adults with Halden syndrome sponsored by Brightwater Therapeutics.",
+    "chunk_ids": [
+     "person-anselm-okoro#1",
+     "org-saltmarsh-clinical-institute#1",
+     "trial-arc-201#1"
+    ]
+   },
+   {
+    "text": "Saltmarsh Clinical Institute is an independent clinical research organisation in Port Ellery. Besides HELIX-3, it conducted ARC-201 (2021–2023) and OSPREY (2022–2024).",
+    "chunk_ids": [
+     "org-saltmarsh-clinical-institute#1",
+     "trial-arc-201#1",
+     "trial-osprey#1"
+    ]
+   }
+  ],
+  "importance": 8,
+  "chunk_ids": [
+   "drug-cardexa#1",
+   "drug-lumetrin#1",
+   "news-wra-lumetrin-ecg-label#1",
+   "org-saltmarsh-clinical-institute#1",
+   "person-anselm-okoro#1",
+   "trial-arc-201#1",
+   "trial-helix-3#1",
+   "trial-helix-3#2",
+   "trial-osprey#1"
+  ]
+ },
+ {
+  "id": 5,
+  "members": [
+   "acquisition of pellucid labs by norrland biologics",
+   "hana sorensen",
+   "harrowgate",
+   "harrowgate laboratory",
+   "marlow fever",
+   "marlow qv",
+   "marlow virus polymerase",
+   "pellucid labs",
+   "quintavir",
+   "taste disturbance"
+  ],
+  "title": "Quintavir, Pellucid Labs and the Norrland Biologics Acquisition",
+  "summary": "This community centres on Quintavir, an oral antiviral that inhibits the Marlow virus polymerase and treats Marlow fever. Quintavir was invented by Hana Sorensen at Pellucid Labs, the Harrowgate company she founded in 2018, and was discovered in its Harrowgate laboratory. Pellucid Labs ran the MARLOW-QV study of the drug. Norrland Biologics acquired Pellucid Labs for 410 million in September 2023, gaining the Harrowgate laboratory, and Sorensen joined Norrland Biologics. The group links a drug's pharmacology and safety profile with its corporate history and ownership.",
+  "findings": [
+   {
+    "text": "Quintavir inhibits the Marlow virus polymerase. A five-day oral course started within 48 hours of symptom onset shortens Marlow fever by about three days.",
+    "chunk_ids": [
+     "drug-quintavir#1"
+    ]
+   },
+   {
+    "text": "In Pellucid Labs' MARLOW-QV study, Quintavir reduced viral load faster than placebo.",
+    "chunk_ids": [
+     "drug-quintavir#1"
+    ]
+   },
+   {
+    "text": "Quintavir can cause taste disturbance, which resolves after the course ends. It can also cause hepatotoxicity, so liver tests are recommended for patients with existing liver disease.",
+    "chunk_ids": [
+     "drug-quintavir#2"
+    ]
+   },
+   {
+    "text": "Hana Sorensen founded Pellucid Labs in Harrowgate in 2018, invented Quintavir there and led its early clinical development. The drug was discovered in the company's Harrowgate laboratory.",
+    "chunk_ids": [
+     "person-hana-sorensen#1",
+     "drug-quintavir#1"
+    ]
+   },
+   {
+    "text": "Norrland Biologics acquired Pellucid Labs for 410 million, announced in September 2023. The Harrowgate laboratory will become Norrland's antiviral research centre.",
+    "chunk_ids": [
+     "news-norrland-acquires-pellucid#1"
+    ]
+   },
+   {
+    "text": "Since 2023 Sorensen has been vice president of antiviral research at Norrland Biologics, having joined when her company changed hands.",
+    "chunk_ids": [
+     "person-hana-sorensen#1"
+    ]
+   }
+  ],
+  "importance": 8,
+  "chunk_ids": [
+   "drug-quintavir#1",
+   "drug-quintavir#2",
+   "news-norrland-acquires-pellucid#1",
+   "person-hana-sorensen#1"
+  ]
+ },
+ {
+  "id": 6,
+  "members": [
+   "bone loss",
+   "diabetes",
+   "high dose corticosteroids",
+   "weight gain"
+  ],
+  "title": "High-dose corticosteroids and their long-term side effects in Kessler's arteritis",
+  "summary": "This community centers on high-dose corticosteroids, the treatment given to patients with Kessler's arteritis. The drug is linked to three long-term side effects: weight gain, bone loss and diabetes. All of these relationships come from a single source chunk. Together they show the trade-off between treating the arteritis and the harms that build up with prolonged steroid exposure.",
+  "findings": [
+   {
+    "text": "High-dose corticosteroids are given to patients with Kessler's arteritis.",
+    "chunk_ids": [
+     "condition-kesslers-arteritis#1"
+    ]
+   },
+   {
+    "text": "Weight gain is a long-term side effect of high-dose corticosteroid therapy.",
+    "chunk_ids": [
+     "condition-kesslers-arteritis#1"
+    ]
+   },
+   {
+    "text": "Bone loss develops over time with high-dose corticosteroid use.",
+    "chunk_ids": [
+     "condition-kesslers-arteritis#1"
+    ]
+   },
+   {
+    "text": "Diabetes can develop as a long-term consequence of high-dose corticosteroids.",
+    "chunk_ids": [
+     "condition-kesslers-arteritis#1"
+    ]
+   },
+   {
+    "text": "Because these side effects accumulate over time, prolonged steroid treatment for Kessler's arteritis carries metabolic and skeletal risks. This would justify monitoring patients and looking for ways to reduce steroid exposure, although the source does not state this directly.",
+    "chunk_ids": [
+     "condition-kesslers-arteritis#1"
+    ]
+   }
+  ],
+  "importance": 5,
+  "chunk_ids": [
+   "condition-kesslers-arteritis#1"
+  ]
+ }
+]

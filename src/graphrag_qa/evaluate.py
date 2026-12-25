@@ -74,8 +74,10 @@ def doc_recall(q: dict, ret: Retrieved) -> float | None:
 
 
 def _systems(index: Index, dense: bool) -> dict:
+    # baseline@k8 is a typical RAG setting; baseline@k16 gets about as much context as the graph does.
     return {
-        "baseline": lambda q: baseline(index, q, dense=dense),
+        "baseline@k8": lambda q: baseline(index, q, k=8, dense=dense),
+        "baseline@k16": lambda q: baseline(index, q, k=16, dense=dense),
         "graph": lambda q: graph_search(index, q, "auto"),
     }
 
@@ -192,7 +194,7 @@ def full_eval(llm: LLM, index: Index, golden: list[dict], *, dense: bool = True,
             except LLMError as exc:
                 res.error = str(exc)
             results.append(res)
-            log(f"{q['id']} {name:8s} {res.mode:10s} score={res.score} facts={res.fact_recall:.2f} "
+            log(f"{q['id']} {name:12s} {res.mode:10s} score={res.score} facts={res.fact_recall:.2f} "
                 f"${res.answer_cost_usd:.4f} {res.latency_s:.1f}s (spent ${llm.budget.spent_usd:.2f})")
     rows = [asdict(r) for r in results]
     for r in rows:

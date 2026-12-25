@@ -45,7 +45,9 @@ def test_local_search_finds_path_and_shared_neighbour(tiny_index):
     assert "Paths between" in ret.context
     assert "Bolt Bio" in ret.context and "Cara Dunn" in ret.context
     ret2 = local(index, "Which drugs share a side effect?")
-    assert "hepatotoxicity [SIDE_EFFECT] is connected to: Alphazol, Betamab" in ret2.context
+    assert (
+        "hepatotoxicity [SIDE_EFFECT] is connected to: Alphazol (HAS_SIDE_EFFECT), Betamab (HAS_SIDE_EFFECT)" in ret2.context
+    )
     assert ret2.edges and ret2.chunk_ids
 
 
