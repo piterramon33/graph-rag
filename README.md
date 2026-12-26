@@ -15,18 +15,50 @@ Both systems use the same answer prompt and the same model (`claude-opus-5-5`). 
 
 ## Results
 
-The graph and a plain baseline given 16 chunks end up even overall:
+**On questions the graph was not tuned on, plain RAG is far better.** I tuned the graph side over four rounds against the 26 questions in `data/golden.json`. On those questions it ended level with a 16-chunk baseline: 45 judge points against 44, out of 52.
 
-- **The graph wins on global questions:** 0.75 against 0.58.
-- **The baseline wins on relationship questions:** 0.88 against 0.75.
-- **Overall it is 45 judge points against 44**, out of 52, and the graph answer costs about 40% more.
+I then wrote 18 new questions (`data/golden_holdout.json`) and committed them before running any system on them. On the new questions:
 
-Two caveats come before the numbers:
+- the graph scored **18 of 36 points**;
+- the 8-chunk baseline scored 32 and the 16-chunk baseline 33.
 
-- **The graph reached this score in four rounds.** Each round I read its failures on these same 26 questions and changed the graph side. The baseline was never tuned. The history is in [Runs](#runs).
-- **One run per system, n = 26.** Every number below comes from `results/`; the final run is `results/full_eval_latest.json`.
+The gain on the original set was overfitting to those questions.
 
-### Answer quality (final run, judged by Claude)
+### Held-out questions (18 new questions, run once, nothing changed afterwards)
+
+Correctness is the mean judge score (0, 1 or 2 against the reference answer) divided by 2. Fact recall is the share of required facts present in the retrieved context.
+
+| System | Multi-hop (6) | Relationship (6) | Global (4) | Single-hop (2) | **All (18)** | Fact recall, all |
+|---|---|---|---|---|---|---|
+| Baseline, 8 chunks | 0.92 | **1.00** | 0.62 | **1.00** | **0.89** (32 pts) | 0.90 |
+| Baseline, 16 chunks | 0.92 | **1.00** | **0.75** | **1.00** | **0.92** (33 pts) | **0.97** |
+| Graph, auto mode | 0.42 | 0.67 | 0.38 | 0.50 | **0.50** (18 pts) | 0.72 |
+
+| System | Full marks (2) | Zero | Answer $/query | Median latency | Input tokens/query |
+|---|---|---|---|---|---|
+| Baseline, 8 chunks | 14 | 0 | $0.021 | 6.5 s | 1,662 |
+| Baseline, 16 chunks | 15 | 0 | $0.029 | 7.8 s | 3,102 |
+| Graph, auto mode | 4 | 4 | $0.035 | 7.8 s | 4,280 |
+
+Latency is given as a median because one baseline call took 122 s on a bad network moment. The run cost $2.00 in all (`results/holdout/`).
+
+Why the graph lost:
+
+- **The router never chose global mode.** All 4 held-out global questions went to local mode. Its patterns match the phrasing of the original global questions, such as "what role does" and "what business events", and nothing else. In global mode alone, fact recall on these questions would have been 0.81 instead of 0.58 (free retrieval check in `results/holdout/retrieval_eval.json`).
+- **Local mode left out facts that the graph has.** I checked four of the missed facts, and each one is in `data/index/graph.json`:
+  - the 11 Calder Bay spin-outs (HS1);
+  - the 410 million Pellucid price (HM4);
+  - Anselm Okoro's rule that a cardiac signal triggers an independent review (HM5);
+  - the trial principal investigators (HR3).
+
+  Local mode picked other entities and relations for the context, and the answer then said the context did not contain them. Graph fact recall was 0.72, against 0.97 for the 16-chunk baseline.
+- **Entity linking and relation ranking were shaped by the 26 tuning questions.** The changes in [Runs](#runs) fixed specific misses there and did not carry over to new wording.
+
+I have not changed anything after seeing these results. A fix would have to be checked on yet another set of unseen questions.
+
+### Tuning set: answer quality (final run, judged by Claude)
+
+The tables below are for the 26 questions the graph was tuned on. They are in-sample; the held-out results above are the fair comparison. One run per system, n = 26; the final run is `results/full_eval_latest.json`.
 
 Correctness is the mean judge score divided by 2. The judge scores each answer 0, 1 or 2 against the reference answer. Fact recall is the share of the question's required facts that appear in the retrieved context.
 
@@ -86,7 +118,7 @@ Run 3 changed four things at once, so I can't say which one helped:
 
 The bug fixed in run 4: global mode had a 9,000-character limit and silently skipped any report that did not fit. Even at 16,000 it still dropped the Quintavir community, which is the only one that mentions the MARLOW-QV trial. At 20,000 all 7 reports fit.
 
-### Retrieval only (free, deterministic, gated in CI)
+### Tuning set: retrieval only (free, deterministic, gated in CI)
 
 Fact recall of the context each system builds, with BM25 only / with BM25 + MiniLM vectors. Graph retrieval does not use vectors.
 
@@ -118,12 +150,13 @@ Ingestion of 33 documents (2,544 words, 38 chunks):
 | Community reports, first version (7 calls) | $0.226 |
 | Community reports, re-generated for run 3 (7 calls; extraction and dedup came from the cache) | $0.254 |
 | **Ingestion total** | **$1.43** (estimated beforehand for one pass: $2.3) |
-| Evaluation runs 1–4 (answers and judgements) | $5.25 |
-| **Total spent** | **$6.68** (approved cap: $12) |
+| Evaluation runs 1–4 on the tuning set (answers and judgements) | $5.25 |
+| Held-out evaluation, 18 questions × 3 systems | $2.00 |
+| **Total spent** | **$8.68** (approved cap: $12) |
 
 `results/ingest_report_run1.json` is the report of the first ingestion; `data/index/ingest_report.json` is the current one.
 
-**Cost against benefit.** On this corpus the graph buys better answers to collection-wide questions, but not overall:
+**Cost against benefit.** On this corpus the graph is not worth its cost. It did better on the collection-wide questions in the tuning set, but on held-out questions it was worse in every category. It also costs more:
 
 - **Up front:** $1.43 of ingestion.
 - **Per answer:** about $0.011 more than a 16-chunk baseline answer.
@@ -140,7 +173,7 @@ Ingestion of 33 documents (2,544 words, 38 chunks):
   - the community report prompt;
   - the global-mode budget.
 
-  The baseline got no tuning beyond its chunk count. The final graph numbers are in-sample, and a fresh question set would likely score it lower.
+  The baseline got no tuning beyond its chunk count. The final graph numbers are in-sample. On the 18 held-out questions the graph fell to 0.50, against 0.92 for the 16-chunk baseline.
 - **Claude judged Claude.** The judge is the same model as the answerer. Nobody checked its scores against a human. I read the graph answers that scored below 2 and agree with those judgements; I did not audit the rest.
 - **The sample is small.** With 26 questions and one run each:
   - one question moves an 8-question category by up to 0.13, the 6 global questions by up to 0.17, and the 4 single-hop questions by up to 0.25;
@@ -159,10 +192,11 @@ Ingestion of 33 documents (2,544 words, 38 chunks):
 | Path | What it is |
 |---|---|
 | `data/corpus/` | 33 short documents about a fictional pharmaceutical world (fictional drugs, targets, companies, people, trials) |
-| `data/golden.json` | 26 questions (multi-hop, relationship, global, single-hop controls), each with a reference answer and required facts |
+| `data/golden.json` | 26 questions (multi-hop, relationship, global, single-hop controls), each with a reference answer and required facts; the graph was tuned on these |
+| `data/golden_holdout.json` | 18 held-out questions in the same format, committed before any system ran on them |
 | `data/index/` | the built graph, communities, chunks, raw extractions and the ingestion report |
 | `data/cache/llm/` | every Claude call: request hash, response and cost |
-| `results/` | `retrieval_eval*.json` (free) and `full_eval_*.json` (paid; one per run, `full_eval_latest.json` is run 4) with every answer and judgement |
+| `results/` | `retrieval_eval*.json` (free) and `full_eval_*.json` (paid; one per run, `full_eval_latest.json` is run 4) with every answer and judgement; `results/holdout/` holds the held-out run |
 | `src/graphrag_qa/` | ingestion (`extract`, `graph`, `communities`, `ingest`), query (`retrieval`, `answer`), `evaluate`, `viz`, `cli`, Streamlit `app` |
 | `tests/` | offline tests with a scripted fake model |
 
