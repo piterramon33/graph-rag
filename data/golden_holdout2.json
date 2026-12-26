@@ -1,0 +1,98 @@
+[
+ {
+  "id": "PM1",
+  "category": "multi_hop",
+  "question": "How often is the medicine made at Norrland's biologics facility given, and to which patients?",
+  "reference_answer": "The medicine is Oszaline, a TLX-2 antibody made in mammalian cell culture at Norrland's biologics facility. It is given as an intravenous infusion every four weeks to patients with Halden syndrome who have high disease activity.",
+  "facts": [["Oszaline", "every four weeks"], ["Oszaline", "high disease activity"]],
+  "supporting_docs": ["drug-oszaline"]
+ },
+ {
+  "id": "PM2",
+  "category": "multi_hop",
+  "question": "In which city is the organisation that conducted the OSPREY trial based, and who is its chief investigator?",
+  "reference_answer": "OSPREY was conducted by Saltmarsh Clinical Institute, an independent clinical research organisation in Port Ellery. Its chief investigator is Anselm Okoro.",
+  "facts": [["OSPREY", "Saltmarsh"], ["Saltmarsh", "Port Ellery"], ["chief investigator", "Okoro"]],
+  "supporting_docs": ["trial-osprey", "org-saltmarsh-clinical-institute"]
+ },
+ {
+  "id": "PM3",
+  "category": "multi_hop",
+  "question": "In the trial of Corvane's drug for Kessler's arteritis, what share of patients could taper their corticosteroids?",
+  "reference_answer": "Corvane's drug for Kessler's arteritis is Lumetrin, tested in HELIX-3. Interim results in 2024 showed 46% of patients on Lumetrin could taper corticosteroids, against 18% on placebo.",
+  "facts": [["Lumetrin", "Corvane"], ["46%", "18%"]],
+  "supporting_docs": ["drug-lumetrin", "trial-helix-3"]
+ },
+ {
+  "id": "PM4",
+  "category": "multi_hop",
+  "question": "How many people work at the company that licensed Calder Bay University's KRN-7 patents?",
+  "reference_answer": "The licensee is Brightwater Therapeutics, which licensed the KRN-7 patents at its founding in 2017. It employs about 220 people.",
+  "facts": [["Brightwater", "KRN-7 patents"], ["220 people"]],
+  "supporting_docs": ["org-brightwater-therapeutics", "org-calder-bay-university"]
+ },
+ {
+  "id": "PR1",
+  "category": "relationship",
+  "question": "Which drugs should not be combined with certain other medicines, and with which ones?",
+  "reference_answer": "Velorin should not be combined with strong CYP3A inhibitors, and Cardexa should not be combined with other drugs that prolong the QT interval.",
+  "facts": [["Velorin", "CYP3A"], ["Cardexa", "prolong the QT"]],
+  "supporting_docs": ["drug-velorin", "drug-cardexa"]
+ },
+ {
+  "id": "PR2",
+  "category": "relationship",
+  "question": "Which Phase 3 trials appear in the collection, and which drug and disease does each one test?",
+  "reference_answer": "ARC-201 (Velorin in Halden syndrome), OSPREY (Oszaline in Halden syndrome with high disease activity) and TIDE-2 (Pravikor in Dunmore lipid disorder).",
+  "facts": [["ARC-201", "Phase 3"], ["OSPREY", "Phase 3"], ["TIDE-2", "Phase 3"]],
+  "supporting_docs": ["trial-arc-201", "trial-osprey", "trial-tide-2"]
+ },
+ {
+  "id": "PR3",
+  "category": "relationship",
+  "question": "How do the two late-stage Halden syndrome trials compare in size and results?",
+  "reference_answer": "ARC-201 (Velorin) enrolled 612 adults; 58% reached the primary endpoint at 24 weeks against 21% on placebo. OSPREY (Oszaline) enrolled 540 patients with high disease activity; 52% reached low disease activity at 24 weeks against 19% on placebo.",
+  "facts": [["ARC-201", "612"], ["58%", "21%"], ["OSPREY", "540"], ["52%", "19%"]],
+  "supporting_docs": ["trial-arc-201", "trial-osprey"]
+ },
+ {
+  "id": "PG1",
+  "category": "global",
+  "question": "What do the documents say about how common the diseases are and who gets them?",
+  "reference_answer": "Halden syndrome affects about 1 in 2,000 adults and usually begins between 25 and 45. Kessler's arteritis is rare, about 3 people in 100,000. Dunmore lipid disorder is inherited and causes high cholesterol from childhood. Brenner anemia is a rare inherited disorder.",
+  "facts": [["1 in 2,000"], ["3 people in 100,000"], ["Dunmore", "inherited"], ["Brenner", "inherited"]],
+  "supporting_docs": ["condition-halden-syndrome", "condition-kesslers-arteritis", "condition-dunmore-lipid-disorder", "drug-ferasol"]
+ },
+ {
+  "id": "PG2",
+  "category": "global",
+  "question": "What dosing schedules are described for the drugs?",
+  "reference_answer": "Velorin 40 mg once daily with food; Tymbrel 15 mg twice daily in early studies; Pravikor once daily; Oszaline an intravenous infusion every four weeks; Quintavir a five-day oral course started within 48 hours of symptoms.",
+  "facts": [["40 mg"], ["15 mg"], ["Pravikor", "once daily"], ["every four weeks"], ["five-day"]],
+  "supporting_docs": ["drug-velorin", "drug-tymbrel", "drug-pravikor", "drug-oszaline", "drug-quintavir"]
+ },
+ {
+  "id": "PG3",
+  "category": "global",
+  "question": "What laboratory or animal evidence supports the drug targets described in the documents?",
+  "reference_answer": "KRN-7 was found while screening for genes overexpressed in inflamed synovial tissue, and mice lacking KRN-7 are healthy but resist induced arthritis. Blocking TLX-2 was shown to reduce inflammation in synovial tissue and blood vessel walls.",
+  "facts": [["mice lacking KRN-7"], ["screening", "synovial"], ["TLX-2", "blood vessel walls"]],
+  "supporting_docs": ["target-krn7", "target-tlx2"]
+ },
+ {
+  "id": "PS1",
+  "category": "single_hop",
+  "question": "How quickly does Ferasol raise haemoglobin?",
+  "reference_answer": "Within eight weeks in most patients.",
+  "facts": [["haemoglobin", "eight weeks"]],
+  "supporting_docs": ["drug-ferasol"]
+ },
+ {
+  "id": "PS2",
+  "category": "single_hop",
+  "question": "Where is Corvane Pharma headquartered?",
+  "reference_answer": "In Halbrook.",
+  "facts": [["Corvane", "Halbrook"]],
+  "supporting_docs": ["org-corvane-pharma"]
+ }
+]

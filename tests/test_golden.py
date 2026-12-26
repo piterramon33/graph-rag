@@ -50,7 +50,7 @@ def test_committed_index_retrieval_eval_runs():
             assert res["summary"][system]["all"]["fact_recall"] + 0.02 >= old[system]["all"]["fact_recall"]
 
 
-HOLDOUT = load_golden(CORPUS_DIR.parent / "golden_holdout.json")
+HOLDOUT = load_golden(CORPUS_DIR.parent / "golden_holdout.json") + load_golden(CORPUS_DIR.parent / "golden_holdout2.json")
 LINES = [ln for text in CORPUS.values() for ln in text.splitlines()]
 
 
@@ -58,6 +58,8 @@ def test_holdout_is_separate_and_well_formed():
     assert {q["id"] for q in HOLDOUT}.isdisjoint({q["id"] for q in GOLDEN})
     assert len({q["id"] for q in HOLDOUT}) == len(HOLDOUT)
     assert {q["category"] for q in HOLDOUT} == set(CATEGORIES)
+    for name in ("golden_holdout.json", "golden_holdout2.json"):
+        assert {q["category"] for q in load_golden(CORPUS_DIR.parent / name)} == set(CATEGORIES)
 
 
 @pytest.mark.parametrize("q", HOLDOUT, ids=lambda q: q["id"])
