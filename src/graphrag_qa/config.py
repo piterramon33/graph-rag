@@ -32,12 +32,14 @@ DEFAULT_EMBED_PATH = Path.home() / ".cache" / "chroma" / "onnx_models" / "all-Mi
 class RetrievalSettings:
     # Same answer model and prompt for both systems; the context differs.
     baseline_top_k: int = 8
-    graph_context_chars: int = 9000
+    graph_context_chars: int = 12000
     # Global mode reads every community report, so it gets room for all of them plus the bridge list.
     global_context_chars: int = 20000
     max_hops: int = 2
     max_relations: int = 45
     max_passages: int = 5
+    # Local mode also takes this many passages from plain text search (hybrid).
+    hybrid_text_passages: int = 5
     max_paths: int = 12
     global_max_communities: int = 12
 

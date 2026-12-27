@@ -12,7 +12,7 @@ import re
 import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from itertools import combinations
+from itertools import combinations, zip_longest
 
 import networkx as nx
 import numpy as np
@@ -230,7 +230,15 @@ def local(index: Index, question: str, budget: int = SETTINGS.graph_context_char
     for s in named:
         for cid in g.nodes[s].get("chunk_ids", []):
             pw[cid] += 1.0
-    passages = [cid for cid, _ in sorted(pw.items(), key=lambda x: (-x[1], x[0]))[: SETTINGS.max_passages]]
+    graph_passages = [cid for cid, _ in sorted(pw.items(), key=lambda x: (-x[1], x[0]))[: SETTINGS.max_passages]]
+    # Hybrid: interleave the passages a plain text search finds, so a fact the graph stores but did not
+    # rank (an entity description, a figure) still reaches the model through its source passage.
+    text_passages = baseline(index, question, k=SETTINGS.hybrid_text_passages).chunk_ids
+    passages: list[str] = []
+    for pair in zip_longest(text_passages, graph_passages):
+        for cid in pair:
+            if cid and cid not in passages:
+                passages.append(cid)
 
     nodes_in = []
     for n in named + [x for _, s, t, _ in chosen for x in (s, t)]:
@@ -263,15 +271,17 @@ def local(index: Index, question: str, budget: int = SETTINGS.graph_context_char
         f"- {g.nodes[n]['name']}{aka(n)} [{g.nodes[n].get('type')}]: {(g.nodes[n].get('descriptions') or [''])[0][:220]}"
         for n in nodes_in[:25]
     ]
-    add("Entities:", ent_lines, 2600)
-    add("Paths between the entities in the question:", [f"- {p}" for p in path_lines[: SETTINGS.max_paths]], 1800)
-    add("Entities shared by several of the entities asked about:", [f"- {x}" for x in shared_lines], 2400)
-    kept_rel = add("Relationships:", [f"- {_edge_line(g, s, t, d)}" for _, s, t, d in chosen], 4000)
+    # Passages come before the relationship list and have a reserved share: before, they got whatever
+    # the graph sections left over, often nothing.
+    add("Entities:", ent_lines, 1800)
+    add("Paths between the entities in the question:", [f"- {p}" for p in path_lines[: SETTINGS.max_paths]], 1400)
+    add("Entities shared by several of the entities asked about:", [f"- {x}" for x in shared_lines], 1800)
     kept_pass = add(
         "Source passages:",
         [f"[{cid}] ({index.chunk_by_id[cid].title})\n{index.chunk_by_id[cid].text}" for cid in passages if cid in index.chunk_by_id],
-        budget,
+        5200,
     )
+    kept_rel = add("Relationships:", [f"- {_edge_line(g, s, t, d)}" for _, s, t, d in chosen], 3200)
 
     kept_ids = {ln.split(")", 1)[0].lstrip("- (") for ln in kept_rel}
     edge_ids = [d["id"] for _, _, _, d in chosen if d["id"] in kept_ids]
@@ -346,10 +356,15 @@ def global_search(index: Index, question: str, budget: int = SETTINGS.global_con
     )
 
 
-def route(question: str) -> str:
-    return "global" if GLOBAL_PATTERNS.search(question) else "local"
+def route(question: str, index: Index | None = None) -> str:
+    """Global for collection-wide phrasing, or (given an index) for a question that names no entity."""
+    if GLOBAL_PATTERNS.search(question):
+        return "global"
+    if index is not None and not link_entities(index, question)[0]:
+        return "global"
+    return "local"
 
 
 def graph_search(index: Index, question: str, mode: str = "auto") -> Retrieved:
-    mode = route(question) if mode == "auto" else mode
+    mode = route(question, index) if mode == "auto" else mode
     return global_search(index, question) if mode == "global" else local(index, question)
