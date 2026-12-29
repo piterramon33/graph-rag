@@ -13,6 +13,18 @@ GraphRAG question answering with Claude, measured against plain RAG on the same 
 
 Both systems use the same answer prompt and the same model (`claude-opus-5-5`). Everything is stored as local JSON.
 
+## Interface
+
+The Streamlit app (`streamlit run src/graphrag_qa/app.py`) answers a question with both systems side by side. Each answer cites the chunks it used, and the caption under it gives tokens, cost and latency. The question below is PM2 from held-out set 2, and both answers came from the call cache.
+
+![Graph RAG and plain RAG answering the same question side by side](docs/ui-answers.jpg)
+
+Under the graph answer the app draws the subgraph that local mode sent to the model. Here the question names OSPREY (thick outline): the trial links to Saltmarsh Clinical Institute, and Anselm Okoro works at the institute. The other trials and people come from the two-hop neighbourhood.
+
+![Subgraph behind the graph answer for the OSPREY question](docs/subgraph-osprey.jpg)
+
+The subgraph image was drawn from the same DOT that `graphrag-qa ask --offline --dot` writes, at full width; the app shows it in a narrower column.
+
 ## Results
 
 **On questions it was never tuned on, the graph at best ties plain RAG, and it costs more per answer.** I evaluated it in three rounds, each on questions the graph side had not been changed for:
