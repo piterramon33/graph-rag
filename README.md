@@ -242,7 +242,7 @@ Ingestion of 33 documents (2,544 words, 38 chunks):
   The baseline got no tuning beyond its chunk count. On the 18 questions of held-out set 1 the graph then fell to 0.50, against 0.92 for the 16-chunk baseline.
 - **Held-out set 1 is now a tuning set too.** I designed the fix from its failures, so its after-the-fix score (33 of 36) is in-sample. Only held-out set 2 (12 questions) measures the fixed graph on unseen questions, and I ran its free retrieval check before its paid run.
 - **I wrote the held-out questions as well,** knowing the corpus, the system and its router patterns. They are new questions, not independent ones.
-- **Claude judged Claude.** The judge is the same model as the answerer. Nobody checked its scores against a human. I read the graph answers that scored below 2 and agree with those judgements; I did not audit the rest.
+- **Claude judged Claude.** The judge is the same model as the answerer, and nobody checked its scores against a human. The only check is free and mechanical; see "Checking the judge" below. It cannot show whether the judge favours answers written by its own model.
 - **The sample is small.** With 26 questions and one run each:
   - one question moves an 8-question category by up to 0.13, the 6 global questions by up to 0.17, and the 4 single-hop questions by up to 0.25;
   - it moves the total by up to 0.04.
@@ -254,6 +254,28 @@ Ingestion of 33 documents (2,544 words, 38 chunks):
 - **Global mode is a single prompt** over all community reports from one level of Louvain communities (7 communities). That fits here only because the corpus is small. A larger collection needs a map-reduce over the reports, and that path is not built.
 - **Latency was measured once, on a heavily loaded Windows machine,** and includes network time.
 - **CI runs no model.** It checks offline tests and BM25-only retrieval recall against `results/retrieval_eval.json`. The paid numbers are from the runs above and are not re-checked.
+
+### Checking the judge
+
+I compared the judge's scores with a string test applied to the answers themselves: the share of each question's listed facts that appear in the answer, with the same one-line rule as for contexts. The comparison covers the 186 judged answers in the four answer runs above (tuning run 4, held-out set 1 before and after the fix, held-out set 2). Duplicate baseline rows are counted once. No model was called.
+
+| Judge score | Answers | Mean share of facts found in the answer |
+|---|---|---|
+| 2 | 127 | 0.98 |
+| 1 | 51 | 0.75 |
+| 0 | 8 | 0.23 |
+
+The two measures disagree in two ways, and I read the answers in both groups:
+
+- **The judge gave 2 to 7 answers that miss a string fact.** I read 5. All 5 are right; the string test missed paraphrases such as "60 beds" for "60-bed" and "small molecules" for "small-molecule", or a fact split across two lines.
+- **The judge gave 1 to 17 answers that contain every string fact.** I read the judge's stated reason for all 17, and the full answer for 3 of them (R5, HM1 and HR2, graph). Each reason names a real gap or a wrong claim:
+  - a key point of the reference that is not in the fact list, such as Saltmarsh as the link between Brightwater and Corvane (R5);
+  - a wrong count, such as five trials instead of six (G6, both baselines);
+  - a wrong statement, such as "the context gives no reason" for the Ferasol recall (R8, graph).
+
+  One case is strict but within the rubric: HR2 lost a point for leaving out that HELIX-3 resumed with ECG checks at every visit.
+
+So in this sample the judge is consistent with the facts and stricter than the string test, never looser in a way I could find. That supports the relative comparisons above. It is not a human audit, and the analysis is a one-off script, not part of the repository.
 
 ## Layout
 
