@@ -76,6 +76,18 @@ Two changes, both made from the held-out set 1 failures and committed before set
 
 The fix made the tuning-set retrieval slightly worse: fact recall in auto mode fell from 0.98 to 0.95, mostly on multi-hop questions (0.97 to 0.88). I did not re-run the paid tuning-set evaluation after the fix, so its answer tables below are for the code before the fix.
 
+### Tried and not adopted: text passages in global mode
+
+After held-out set 2, I checked for free whether global mode would do better if it also got the top plain-text passages. The check measures fact recall only, with no model calls, and covers the questions that auto mode sends to global mode.
+
+| Questions routed to global | Current global mode | Plus 8 passages | Only the 16 best passages |
+|---|---|---|---|
+| Tuning set (9) | 0.98 | 1.00 | 0.89 |
+| Held-out set 1 (6) | 0.88 | 1.00 | 0.92 |
+| Held-out set 2 (5) | 0.75 | 0.75 | 0.80 |
+
+The gain appears only on the two sets the graph was tuned on. On held-out set 2 the passages added nothing. Its three global questions ask for something across every document, such as each drug's dosing schedule, and top-8 text search misses the same documents the community reports leave out. I did not adopt the change. Held-out set 2 has now been looked at in detail too, so a further fix would need new questions.
+
 ### Held-out set 1 (18 new questions, before the fix)
 
 | System | Multi-hop (6) | Relationship (6) | Global (4) | Single-hop (2) | **All (18)** | Fact recall, all |
