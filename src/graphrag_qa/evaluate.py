@@ -158,8 +158,14 @@ def judge(llm: LLM, q: dict, answer_text: str) -> tuple[dict, float]:
     return out, rec.cost_usd
 
 
-def full_eval(llm: LLM, index: Index, golden: list[dict], *, dense: bool = True, log=print) -> dict:
-    systems = _systems(index, dense)
+def full_eval(
+    llm: LLM, index: Index, golden: list[dict], *, dense: bool = True, systems: list[str] | None = None, log=print
+) -> dict:
+    all_systems = _systems(index, dense)
+    unknown = sorted(set(systems or []) - set(all_systems))
+    if unknown:
+        raise ValueError(f"unknown systems {unknown}; choose from {sorted(all_systems)}")
+    systems = {k: v for k, v in all_systems.items() if systems is None or k in systems}
     results: list[QueryResult] = []
     for q in golden:
         for name, fn in systems.items():

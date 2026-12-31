@@ -11,10 +11,12 @@ from pathlib import Path
 from .config import CORPUS_DIR, INDEX_DIR, MODEL, RESULTS_DIR
 
 
-def _llm(cap: float):
+def _llm(cap: float, cache_dir: Path | None = None):
     from .llm import AnthropicLLM, Budget
 
-    return AnthropicLLM(Budget(cap_usd=cap), model=MODEL)
+    if cache_dir is None:
+        return AnthropicLLM(Budget(cap_usd=cap), model=MODEL)
+    return AnthropicLLM(Budget(cap_usd=cap), model=MODEL, cache_dir=cache_dir)
 
 
 def cmd_ingest(a: argparse.Namespace) -> int:
@@ -74,7 +76,9 @@ def cmd_eval(a: argparse.Namespace) -> int:
         if a.check:
             return _check(res, json.loads(Path(a.check).read_text(encoding="utf-8")))
         return 0
-    res = full_eval(_llm(a.max_usd), index, golden, dense=not a.no_dense)
+    systems = a.systems.split(",") if a.systems else None
+    cache_dir = Path(a.cache_dir) if a.cache_dir else None
+    res = full_eval(_llm(a.max_usd, cache_dir), index, golden, dense=not a.no_dense, systems=systems)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     (out_dir / f"full_eval_{stamp}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     (out_dir / "full_eval_latest.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -147,6 +151,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--golden", help="question file (default: data/golden.json)")
     s.add_argument("--no-dense", action="store_true")
     s.add_argument("--out", default=str(RESULTS_DIR))
+    s.add_argument("--systems", help="comma-separated subset of baseline@k8,baseline@k16,graph")
+    s.add_argument("--cache-dir", help="LLM cache folder; an empty one makes every call again, to measure run-to-run variation")
     s.set_defaults(fn=cmd_eval)
 
     s = sub.add_parser("stats", help="graph and community statistics")
