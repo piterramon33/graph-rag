@@ -40,7 +40,7 @@ The subgraph image was drawn from the same DOT that `graphrag-qa ask --offline -
 - **The fix closed most of the gap on fresh questions.** On 12 more new questions, written and committed before the fix was made, the graph scored 20 of 24. The 8-chunk baseline also scored 20 and the 16-chunk baseline 21.
 - **The graph answer costs about 55% more** than a 16-chunk baseline answer: $0.039 against $0.025.
 
-All of this is n = 12 to 26 per set, one run per system, judged by Claude. A one-point difference is within noise.
+All of this is n = 12 to 26 per set, judged by Claude. Only held-out set 2 was run twice (graph and 16-chunk baseline), and every score came out the same both times; see "Second run" below. That shows the tie is stable, not that one point is a real difference: with 12 questions it still could go either way.
 
 ### Held-out set 2 (12 new questions, after the fix)
 
@@ -66,6 +66,21 @@ Where the graph lost points:
 
 - **Global answers dropped details that the documents have.** All three global questions scored 1. The answers said the documents give no frequency for Kessler's arteritis, no dose for Tymbrel and no evidence for TLX-2, but the source passages state all three. The community reports had left them out. The baselines did no better on these questions (0.33 and 0.50).
 - **One relationship question was routed to global mode and lost a fact.** "Which drugs should not be combined with certain other medicines?" names no entity, so the new routing rule sent it to global mode. The reports kept Velorin's interaction and dropped Cardexa's.
+
+#### Second run: how much do scores move?
+
+I asked the 12 questions again with the graph and the 16-chunk baseline, with every call made anew: an empty cache folder, new answers and new judge calls (`--cache-dir data/cache/llm_rerun1`, results in `results/holdout2/rerun1/`). Retrieval is deterministic, so both runs gave the model the same context; only the generation and the judging changed.
+
+| System | First run | Second run | Answers whose score changed |
+|---|---|---|---|
+| Baseline, 16 chunks | 21 of 24 | 21 of 24 | 0 of 12 |
+| Graph, auto mode | 20 of 24 | 20 of 24 | 0 of 12 |
+
+- **The texts changed; the scores did not.** No answer was identical to its first version (about 65% of words in common, median), yet every one kept its score.
+- **The judge named the same gaps both times,** for example Cardexa's QT interaction (PR1) and the prevalence of Kessler's arteritis (PG1).
+- **What decides a score here is the retrieved context, not chance in the generation.** The points the graph lost come from what its context leaves out, so they repeat.
+
+The second run cost $0.95 ($0.77 answers, $0.18 judge), under its $1.13 cap. Two runs on 12 questions show the results repeat; they do not make the one-point gap between the systems significant.
 
 ### The fix (made after held-out set 1)
 
@@ -218,7 +233,8 @@ Ingestion of 33 documents (2,544 words, 38 chunks):
 | Held-out set 1, 18 questions × 3 systems | $2.00 |
 | Held-out set 1, graph re-run after the fix (baselines from the cache) | $0.91 |
 | Held-out set 2, 12 questions × 3 systems | $1.28 |
-| **Total spent** | **$10.87** (approved cap: $12) |
+| Held-out set 2, second run of the graph and the 16-chunk baseline, no cache | $0.95 |
+| **Total spent** | **$11.82** (approved cap: $12) |
 
 `results/ingest_report_run1.json` is the report of the first ingestion; `data/index/ingest_report.json` is the current one.
 
@@ -248,7 +264,7 @@ Ingestion of 33 documents (2,544 words, 38 chunks):
   - it moves the total by up to 0.04.
 
   The graph and the 16-chunk baseline are one judge point apart (45 against 44). Even the global gain is only two points (9 against 7, out of 12).
-- **Answer variance was not measured.** Each answer was generated once. Re-asking the same question can change its score.
+- **Answer variance was measured once, on one set.** Held-out set 2 was answered and judged twice for the graph and the 16-chunk baseline, and no score changed. The other sets were run once, and two runs are too few to put a number on how often a score flips.
 - **Extraction recall was not audited** against a hand-labelled graph. "0 errors" means every call returned valid JSON, not that every relation was found.
 - **Fact recall is a string test:** all terms of a fact must appear in one line of the context. It also counts only the facts listed for each question. R5 and R8 scored 1.0 while missing the detail the judge wanted, and R3, G4 and G6 had the facts and still lost points.
 - **Global mode is a single prompt** over all community reports from one level of Louvain communities (7 communities). That fits here only because the corpus is small. A larger collection needs a map-reduce over the reports, and that path is not built.
@@ -287,7 +303,7 @@ So in this sample the judge is consistent with the facts and stricter than the s
 | `data/golden_holdout2.json` | held-out set 2: 12 questions, committed before the fix |
 | `data/index/` | the built graph, communities, chunks, raw extractions and the ingestion report |
 | `data/cache/llm/` | every Claude call: request hash, response and cost |
-| `results/` | `retrieval_eval*.json` (free) and `full_eval_*.json` (paid; one per run, `full_eval_latest.json` is run 4) with every answer and judgement; `results/holdout/` and `results/holdout2/` hold the held-out runs |
+| `results/` | `retrieval_eval*.json` (free) and `full_eval_*.json` (paid; one per run, `full_eval_latest.json` is run 4) with every answer and judgement; `results/holdout/` and `results/holdout2/` hold the held-out runs, and `results/holdout2/rerun1/` the second run of set 2 |
 | `src/graphrag_qa/` | ingestion (`extract`, `graph`, `communities`, `ingest`), query (`retrieval`, `answer`), `evaluate`, `viz`, `cli`, Streamlit `app` |
 | `tests/` | offline tests with a scripted fake model |
 
@@ -317,6 +333,9 @@ streamlit run src/graphrag_qa/app.py
 graphrag-qa ask "Which trials did Saltmarsh Clinical Institute run, and who sponsored them?"
 graphrag-qa ingest --max-usd 5
 graphrag-qa eval --max-usd 6
+# second run of held-out set 2, every call made again
+graphrag-qa eval --golden data/golden_holdout2.json --systems graph,baseline@k16 \
+  --cache-dir data/cache/llm_rerun1 --max-usd 1.13 --out results/holdout2/rerun1
 ```
 
 **Spending cap.** Each paid run takes a hard cap. Before every call, the budget assumes the call uses all of its `max_tokens` and refuses it if that worst case would cross the cap.
